@@ -3,15 +3,7 @@ const { applicationId, token, guildIds } = require('./config.json');
 const fs = require('fs');
 const path = require('path');
 
-const guildCommands = [
-    require('./commands/bot/about.js').data.toJSON(),
-    require('./commands/bot/ping.js').data.toJSON(),
-    require('./commands/minecraft/mcid.js').data.toJSON(),
-    require('./commands/tools/encode.js').data.toJSON(),
-    require('./commands/tools/wiki.js').data.toJSON(),
-    require('./commands/tools/spotify.js').data.toJSON(),
-    require('./applications/report.js').data.toJSON(),
-];
+const guildCommands = [];
 
 const appPath = path.join(__dirname, 'applications');
 const appFiles = fs.readdirSync(appPath).filter(file => file.endsWith('.js'));
@@ -25,7 +17,7 @@ for (const file of appFiles) {
 
 const rest = new REST({ version: '10' }).setToken(token);
 
-(async () => {
+const deployCommands = async () => {
     try {
         for (const guildId of guildIds) {
             console.log(`ギルドコマンドを登録中（Guild ID: ${guildId}）...`);
@@ -38,4 +30,10 @@ const rest = new REST({ version: '10' }).setToken(token);
     } catch (error) {
         console.error('コマンドの登録中にエラーが発生しました:', error);
     }
-})();
+};
+
+if (require.main === module) {
+    deployCommands();
+}
+
+module.exports = { deployCommands };
